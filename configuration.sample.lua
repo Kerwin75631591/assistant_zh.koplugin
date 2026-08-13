@@ -343,17 +343,13 @@ local CONFIGURATION = {
         hide_long_highlights = true,           -- Hide highlighted text if longer than threshold
         long_highlight_threshold = 500,        -- Number of characters considered "long"
         -- system_prompt = "You are a helpful AI assistant. Always respond in Markdown format.", -- Custom system prompt for the AI ("Ask" button) to override the default, to disable set to nil
-        -- ！！！中文适配版注意！！！
-        -- 本插件已改名为 assistant_zh.koplugin，下面的更新地址仍指向原作者仓库（assistant.koplugin）。
-        -- 若保留原地址：1) 会提示"有新版本"（实际上是对原版提示）；2) OTA 下载的是原版压缩包，
-        -- 由于目录名不匹配（assistant.koplugin ≠ assistant_zh.koplugin），更新会失败、不会覆盖本适配版。
-        -- 建议二选一：
-        --   方案 A（推荐，本地使用）：updater_disabled = true 关闭更新检查；
-        --   方案 B（自己维护 fork）：把 update_check_url / ota_github_repo 改为你自己的 fork 仓库。
-        updater_disabled = false,              -- 设为 true 可关闭更新检查（中文适配版建议按上面说明处理）
-        update_check_url = "https://api.github.com/repos/omer-faruq/assistant.koplugin/releases/latest", -- URL for checking latest release
+        -- OTA 更新已指向本仓库（Kerwin75631591/assistant_zh.koplugin）的最新 Release。
+        -- 更新机制：检查 release 的 tag（如 v1.14-zh），与本地 _meta.lua 版本比较，
+        -- 通过 GitHub 源码归档（archive/refs/tags/<tag>.zip）下载并安装，configuration.lua 会保留。
+        updater_disabled = false,              -- 设为 true 可关闭更新检查
+        update_check_url = "https://api.github.com/repos/Kerwin75631591/assistant_zh.koplugin/releases/latest", -- 检查最新 release
         ota_github_base = "https://github.com", -- GitHub proxy base URL for OTA updates
-        ota_github_repo = "omer-faruq/assistant.koplugin", -- GitHub repository for OTA updates
+        ota_github_repo = "Kerwin75631591/assistant_zh.koplugin", -- 本仓库（OTA 更新源）
         default_folder_for_logs = nil,         -- Set the default folder for auto saved logs, nil for the same folder as the book, ex: "/mnt/onboard/logs/" for Kobo , "/mnt/us/documents/logs/" for Kindle
         max_text_length_for_analysis = 100000, -- max text length to be used on xray-recap-book analyzes,
         max_page_size_for_analysis = 250,      -- maximum page size to be used on xray-recap-book analyzes (for page-based documents, ex: PDF)

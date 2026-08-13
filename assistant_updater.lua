@@ -114,7 +114,7 @@ local function checkForUpdates()
   end
 
   local update_url = koutil.tableGetValue(CONFIGURATION, "features", "update_check_url")
-    or "https://api.github.com/repos/omer-faruq/assistant.koplugin/releases/latest"
+    or "https://api.github.com/repos/Kerwin75631591/assistant_zh.koplugin/releases/latest"
 
   local parsed_data, err = ASUtils.fetchJSON(update_url,
       { ["Accept"] = "application/vnd.github.v3+json" },
@@ -144,7 +144,7 @@ local function otaUpgrade(version)
   local GITHUB_BASE = koutil.tableGetValue(CONFIGURATION, "features", "ota_github_base")
     or "https://github.com"
   local GITHUB_REPO = koutil.tableGetValue(CONFIGURATION, "features", "ota_github_repo")
-    or "omer-faruq/assistant.koplugin"
+    or "Kerwin75631591/assistant_zh.koplugin"
 
   local REPO_REF = version:sub(1, 1) == "v" and "tags" or "heads"
   local RELEASE_URL = string.format("%s/%s/archive/refs/%s/%s.zip", GITHUB_BASE, GITHUB_REPO, REPO_REF, version)

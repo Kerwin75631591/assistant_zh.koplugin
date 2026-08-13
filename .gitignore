@@ -1,5 +1,5 @@
 # 本地配置（含真实 API Key），禁止提交 —— 发行版打包时也会排除
-assistant_zh.koplugin/configuration.lua
+configuration.lua
 
 # 发行版产物
 dist/
@@ -11,4 +11,3 @@ dist/
 .DS_Store
 *.swp
 *~
-xray_rendered.txt

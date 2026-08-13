@@ -60,7 +60,8 @@ KOReader 菜单 → 工具 → AI Assistant → 设置 → **网络搜索** → 
 
 - `dist/assistant_zh.koplugin-v1.14.zip` 为正式发行包，**已排除本地配置文件 `configuration.lua`（其中可能包含真实 API Key）**，仅保留占位符 `configuration.sample.lua`。
 - 收到 zip 的用户需按上文「配置」自行创建 `configuration.lua` 并填入自己的 Key。
-- 若你 fork 后自己维护更新，请同步修改 `configuration.lua` 中的 `update_check_url` / `ota_github_repo`，或设置 `updater_disabled = true` 关闭更新检查（默认地址指向原作者仓库，OTA 会因目录名不匹配而失败，不会覆盖本适配版）。
+- OTA 更新已指向本仓库（`Kerwin75631591/assistant_zh.koplugin`）的最新 Release：插件启动时会检查 release tag（如 `v1.14-zh`）并与本地版本比较，有新版本时通过 GitHub 源码归档下载安装，`configuration.lua` 会保留。
+- 如需关闭更新检查，设置 `updater_disabled = true`。
 
 ## 开发 / 测试
 

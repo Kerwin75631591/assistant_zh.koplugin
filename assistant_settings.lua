@@ -597,7 +597,7 @@ SettingsDialog.genMenuSettings = function(assistant)
                 local ota_github_base = koutil.tableGetValue(assistant.CONFIGURATION, "features", "ota_github_base")
                     or "https://github.com"
                 local ota_github_repo = koutil.tableGetValue(assistant.CONFIGURATION, "features", "ota_github_repo")
-                    or "omer-faruq/assistant.koplugin"
+                    or "Kerwin75631591/assistant_zh.koplugin"
                 local version_input
                 version_input = InputDialog:new{
                     title = T("%1 - %2 %3", _("OTA Update"), meta.fullname, meta.version),
