@@ -38,7 +38,10 @@ responses_deepseek = {
     api_key = "sk-你的DeepSeek密钥",      -- ← 在这里填
     additional_parameters = {
         temperature = 0.7,
-        max_output_tokens = 4096,
+        max_output_tokens = 16384,        -- 重要：DeepSeek 推理模型的「推理 token」也计入此预算。
+                                          -- X-Ray / Recap 等重任务推理量可达 1.5 万+ token，
+                                          -- 设为 4096 会在推理阶段就被截断、正文为空（报"未收到回复"）。
+                                          -- 建议 >= 16384。
     }
 },
 ```

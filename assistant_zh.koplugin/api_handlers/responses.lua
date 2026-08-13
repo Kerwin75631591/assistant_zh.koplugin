@@ -545,8 +545,11 @@ function ResponsesHandler:query(message_history, query_option)
 
     -- Build tool definitions based on web search mode
     if ws_mode == "builtin" then
-        -- Responses API native web_search tool — no external search needed
-        tools = { { type = "web_search" } }
+        -- 原生 web_search 工具，由服务端执行搜索，无需外部搜索 API。
+        -- max_uses 限制单轮会话的搜索次数（OpenAI Responses API 兼容字段；
+        -- DeepSeek 若不支持会自动忽略该字段，不会报错），防止模型反复搜索
+        -- 导致输入/推理 token 暴涨、输出被 max_output_tokens 截断。
+        tools = { { type = "web_search", max_uses = 5 } }
     elseif ToolExecutor.IsExtSearch(ws_mode) then
         -- External search via function calling — Responses API flattened format
         tools = { self:buildExternalSearchToolDef("responses") }

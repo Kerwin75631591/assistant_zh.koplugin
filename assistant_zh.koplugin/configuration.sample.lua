@@ -174,7 +174,7 @@ local CONFIGURATION = {
             api_key = "your-deepseek-api-key",
             additional_parameters = {
                 temperature = 0.7,
-                max_output_tokens = 4096, -- Responses API 请使用 max_output_tokens 而非 max_tokens
+                max_output_tokens = 16384, -- 注意：DeepSeek 推理模型的推理 token 也计入此预算，X-Ray 等重任务建议 >=16384（4096 会导致推理阶段即被截断、正文为空）
                 -- 联网搜索由服务端执行，无需在此配置 tools
             }
         },
