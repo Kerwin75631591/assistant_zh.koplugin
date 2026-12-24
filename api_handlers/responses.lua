@@ -491,6 +491,12 @@ function ResponsesHandler:backgroundRequest(url, headers, body)
             source  = ltn12.source.string(body or ""),
             sink    = sink,
         }
+        -- FIX: LuaSocket table-form POST does not auto-add Content-Length;
+        -- DeepSeek's openresty gateway rejects such POSTs with 400 Bad Request.
+        if request.headers and body and not request.headers["Content-Length"]
+            and not request.headers["content-length"] then
+            request.headers["Content-Length"] = tostring(#body)
+        end
 
         local code, resp_headers, status = socket.skip(1, http.request(request))
 
