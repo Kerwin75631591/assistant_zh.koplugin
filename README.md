@@ -9,7 +9,7 @@
 
 ## 安装
 
-1. 下载发行版 zip：`assistant_zh.koplugin-v1.14.zip`
+1. 下载发行版 zip：`assistant_zh.koplugin-v1.14.1-zh.zip`
 2. 解压后把 **`assistant_zh.koplugin`** 文件夹放入 KOReader 的 `plugins/` 目录（与 KOReader 程序文件同级；若同时装有原版 `assistant.koplugin`，两者互不影响）
 3. 重启 KOReader
 
@@ -58,9 +58,9 @@ KOReader 菜单 → 工具 → AI Assistant → 设置 → **网络搜索** → 
 
 ## 发行版说明
 
-- `dist/assistant_zh.koplugin-v1.14.zip` 为正式发行包，**已排除本地配置文件 `configuration.lua`（其中可能包含真实 API Key）**，仅保留占位符 `configuration.sample.lua`。
+- `dist/assistant_zh.koplugin-v1.14.1-zh.zip` 为正式发行包，**已排除本地配置文件 `configuration.lua`（其中可能包含真实 API Key）**，仅保留占位符 `configuration.sample.lua`。
 - 收到 zip 的用户需按上文「配置」自行创建 `configuration.lua` 并填入自己的 Key。
-- OTA 更新已指向本仓库（`Kerwin75631591/assistant_zh.koplugin`）的最新 Release：插件启动时会检查 release tag（如 `v1.14-zh`）并与本地版本比较，有新版本时通过 GitHub 源码归档下载安装，`configuration.lua` 会保留。
+- OTA 更新已指向本仓库（`Kerwin75631591/assistant_zh.koplugin`）的最新 Release：插件启动时会检查 release tag（如 `v1.14.1-zh`）并与本地版本比较，有新版本时通过 GitHub 源码归档下载安装，`configuration.lua` 会保留。
 - 如需关闭更新检查，设置 `updater_disabled = true`。
 
 ## 开发 / 测试
